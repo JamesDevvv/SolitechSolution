@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0b10; /* charcoal */
+  --foreground: #e6e7ff; /* soft light */
+
+  /* Neon brand accents */
+  --neon-blue: #5bd6ff;
+  --neon-violet: #9b5cff;
+  --accent-cyan: #22d3ee;
+  --accent-pink: #fb37ff;
+
+  /* Surfaces */
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-violet: var(--neon-violet);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-pink: var(--accent-pink);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-orbitron);
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* Glassmorphism card */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+}
+
+/* Neon effects */
+.neon-text {
+  color: var(--foreground);
+  text-shadow:
+    0 0 6px rgba(91, 214, 255, 0.6),
+    0 0 14px rgba(155, 92, 255, 0.4);
+}
+
+.neon-border {
+  box-shadow:
+    inset 0 0 0 1px rgba(91, 214, 255, 0.5),
+    0 0 12px rgba(91, 214, 255, 0.35),
+    0 0 28px rgba(155, 92, 255, 0.35);
+  border-radius: 0.75rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-violet));
+  color: #0a0b10;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  box-shadow:
+    0 6px 24px rgba(91, 214, 255, 0.35),
+    0 10px 32px rgba(155, 92, 255, 0.35);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--neon-blue);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(91, 214, 255, 0.55);
+  box-shadow:
+    0 0 8px rgba(91, 214, 255, 0.25);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(155, 92, 255, 0.7);
+  color: var(--neon-violet);
+  box-shadow:
+    0 0 12px rgba(155, 92, 255, 0.35);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(91, 214, 255, 0.35);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(91, 214, 255, 0.25);
+}
+
+/* Animated AI grid background */
+.ai-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60vw 60vw at 10% 10%, rgba(91, 214, 255, 0.08), transparent 60%),
+    radial-gradient(70vw 70vw at 90% 30%, rgba(155, 92, 255, 0.08), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 40px);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85), transparent 75%);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85), transparent 75%);
+  animation: gridMove 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 0 0, 0 40px, 40px 0;
+  }
+}
